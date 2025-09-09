@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HW8</title>
+     <!--JavaScript Functions  -->
+    <script src="/js/hw8_func.js"></script>
+    <link rel="stylesheet" href="/css/hw8_styles.css"> <!--Any CSS link-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css" integrity="undefined" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet">
+</head>
+<body>
+    <center>
+        <div class="container">
+        <div class="title">
+            <h1>
+                Entertainment Event Ticket Search
+            </h1>
+        </div>
+        <div class="input_box">
+            <form id="myForm" class="form">
+                <div class="form-group row">
+                        <label for="keyword_textfield" class="col-sm-2 col-form-label req_input">Keyword </label>
+                        <div class="col-sm-8">
+                            <input name="keyword" id="keyword_textfield" type="text"  onchange="enable_search()" required placeholder="Enter Artist, Team or Event Name (e.g. Lakers)">
+                        </div>
+                </div> 
+                <div class="row">
+                    <legend class="col-form-label col-sm-2 pt-0">Category</legend>
+                    <div class="col-sm-8">
+                        <select name="category" id="category_selection" class="custom-select custom-select-lg mb-3">
+                            <option value="all">All</option>
+                            <option value="music">Music</option>
+                            <option value="sports">Sports</option>
+                            <option value="arts">Arts & Theatre</option>
+                            <option value="film">Film</option>
+                            <option value="misc">Miscellaneous</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label for="distance_textfield" class="col-sm-2 col-form-label"> Distance </label>
+                    <div class="col-sm-8">
+                        <input name="distance" id="distance_textfield" type="number" placeholder="10">
+                        <select name="unit" id="distance_unit" class="custom-select custom-select-lg mb-3">
+                            <option value="miles">Miles</option>
+                            <option value="kilometers">Kilometers</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <legend class="col-form-label col-sm-2 pt-0 req_input">From</legend>
+                    <div class="col-sm-8">
+                        <input name="radio_button_selection" type="radio" id="here_select" checked="checked" onchange="radioSelect()">
+                        <label>Current Location</label>
+                        <br>
+                        <input name="radio_button_selection" type="radio" id="location_select" onchange="radioSelect()" value="from"> 
+                        <label>Other. Please specify:</label>
+                        <br>
+                        <input name="from_search_bar" type="text" id="from_search_text" required disabled>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-sm-3">
+                        <button id="submit_button" class="btn btn-primary" type="submit" disabled>
+                            <span class="material-icons" style="font-size: 18px;">
+                            search
+                            </span>
+                            Submit
+                        </button> 
+                        <button id="reset_button" class="btn btn-primary" onclick="reset_inputs()">
+                            <span class="material-icons" style="font-size: 18px;">
+                            clear_all
+                            </span>Clear
+                        </button>
+                    </div>
+                </div> 
+            </form>
+        </div>
+        </div>
+        <br>
+            <div class="col-md-12 text-center">
+                <ul class="nav nav-pills center-pills" id="pills-tab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="results_tab" href="#pills-result" data-toggle="pill" role="tab" aria-controls="pills-result" aria-selected="true">Results</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="favorite_tab" href="#pills-favorite"data-toggle="pill" role="tab" aria-controls="pills-result" aria-selected="false">Favorites</a>
+                    </li>
+                </ul>
+            </div>
+        <br>
+        <!--
+        <div class="tab-content" id="v-pills-tabContent">
+            <div class="tab-pane fade show active" id="v-pills-results" role="tabpanel" aria-labelledby="v-pills-home-tab">...</div>
+            <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">...</div>
+        </div>
+        -->
+        <div class="table_results" id="table_res">
+
+        </div>
+        <br>
+        <div class="more_info" id="event_info">
+            <div class="event_info_title" id="info_title">
+
+            </div>
+            <br>
+            <div class="button_area" id="btnArea">
+                
+            </div>
+            <div class="event_tabs_area" id="tabs_area">
+                
+            </div>
+            <div class="event_info_body" id="info_body">
+                <div class="vert_col" id="left_side">
+
+                </div>
+                <div class="vert_col" id="right_side">
+
+                </div>
+            </div>
+        </div>
+    </center>
+</body>
+</html>
+
+<!-- <button type="submit" id="submit_button" disabled>Submit</button> -->
+<!-- <form action="/info" method="get"> -->
+<!-- <br>
+                        <label for="category_selection"> Category </label>
+                        <br>
+                        
+                        <br>
+                        -->
+<!-- <div class="col-md-6"> 
+    <br> <br>
+    
+    <br> <br>
+    
+    <br>
+    <input name="radio_button_selection" type="radio" id="here_select" checked="checked" onchange="radioSelect()">
+<label>Current Location</label>
+<br>
+<input name="radio_button_selection" type="radio" id="location_select" onchange="radioSelect()" value="from"> 
+<label>Other. Please specify:</label>
+<br>
+<input name="from_search_bar" type="text" id="from_search_text" required disabled>
+<br> <br>
+
+</div> 
+</div>-->
